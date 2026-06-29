@@ -198,3 +198,12 @@ Reference the script source in `scripts/` for the exact logic to reproduce.
 ---
 
 ## Dependencies
+
+pandas>=1.5
+
+numpy>=1.23
+
+statsmodels>=0.14  # required only for --mode regression
+
+Install: `pip install pandas numpy statsmodels`
+
