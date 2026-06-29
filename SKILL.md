@@ -1,32 +1,18 @@
 ---
 name: survey-cleanse
 description: >
-  Use this skill whenever the user is working with survey data, panel data, longitudinal
-  data, or any tabular dataset from a structured questionnaire. Trigger immediately on
-  any of these phrases or intents — do NOT wait for explicit permission:
-
-  **Recoding / missing values**: "recode missing values", "recode sentinels", "handle -99",
-  "encode don't know as NaN", "clean this survey data", "replace 999 with missing",
-  "sentinel codes", "missing value codes", "-98 means refused", "recode -99 to NaN",
-  "deal with don't know and refused", "codebook says 998 is missing".
-
-  **Codebook generation**: "build a codebook", "generate a codebook", "create a data
-  dictionary", "describe the variables", "what are the variables in this dataset",
-  "give me a codebook for this CSV", "document this dataset", "variable labels".
-
-  **Panel / longitudinal checks**: "check panel for attrition", "check for duplicate IDs",
-  "unbalanced panel", "panel data issues", "find duplicate respondents", "who dropped out",
-  "time-invariant variable inconsistency", "birth year changes", "panel attrition",
-  "flag inconsistent values", "longitudinal data quality".
-
-  **Survey weights**: "apply survey weights", "weighted mean", "weighted proportion",
-  "sampling weights", "post-stratification weights", "WLS regression", "weighted
-  regression", "survey-weighted statistics", "probability weights", "raking weights",
-  "complex survey design".
-
-  **General survey cleaning**: "GSS data", "ANES data", "CPS data", "LSMS data",
-  "World Bank survey", "DHS data", "Eurobarometer", "panel survey", "cross-sectional
-  survey", "clean this panel dataset", "longitudinal survey data".
+  Use this skill for any survey, panel, or longitudinal dataset cleaning task.
+  Triggers include: recoding missing-value sentinel codes (-99, 998, "Don't
+  know", "Refused", etc.) into NaN; generating a codebook or data dictionary
+  from a CSV with variable labels, types, and missing-data stats; applying
+  survey weights for weighted means, proportions, or WLS regression; and panel
+  integrity checks like duplicate IDs, unbalanced panels, attrition, and
+  inconsistent time-invariant variables (e.g. birth year changing across
+  waves). Use immediately whenever the user mentions survey data, panel or
+  longitudinal data, GSS/ANES/CPS/LSMS/DHS/Eurobarometer datasets, sentinel or
+  missing-value codes, codebooks, survey weights, sampling or
+  post-stratification weights, or panel attrition — even without explicit
+  instructions to do so.
 ---
 
 # survey-cleanse
@@ -212,11 +198,3 @@ Reference the script source in `scripts/` for the exact logic to reproduce.
 ---
 
 ## Dependencies
-
-```
-pandas>=1.5
-numpy>=1.23
-statsmodels>=0.14  # required only for --mode regression
-```
-
-Install: `pip install pandas numpy statsmodels`
