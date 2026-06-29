@@ -1,0 +1,68 @@
+{
+  "resp_id": {
+    "label": "Respondent Identifier"
+  },
+  "wave": {
+    "label": "Survey Wave (Year)"
+  },
+  "birth_year": {
+    "label": "Year of Birth"
+  },
+  "gender": {
+    "label": "Gender",
+    "values": {
+      "1": "Male",
+      "2": "Female"
+    }
+  },
+  "race": {
+    "label": "Race / Ethnicity",
+    "values": {
+      "1": "White, non-Hispanic",
+      "2": "Black, non-Hispanic",
+      "3": "Hispanic",
+      "4": "Other / Multiracial"
+    }
+  },
+  "educ": {
+    "label": "Highest Educational Attainment",
+    "values": {
+      "1": "Less than high school",
+      "2": "High school diploma or GED",
+      "3": "Some college / associate degree",
+      "4": "Bachelor's degree or higher"
+    }
+  },
+  "income_k": {
+    "label": "Annual Household Income (thousands USD)"
+  },
+  "employed": {
+    "label": "Currently Employed (full- or part-time)",
+    "values": {
+      "0": "No",
+      "1": "Yes"
+    }
+  },
+  "life_sat": {
+    "label": "Life Satisfaction (1 = Very dissatisfied, 5 = Very satisfied)",
+    "values": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neutral",
+      "4": "Satisfied",
+      "5": "Very satisfied"
+    }
+  },
+  "vote_2020": {
+    "label": "2020 U.S. Presidential Vote Choice",
+    "values": {
+      "1": "Biden (Democrat)",
+      "2": "Trump (Republican)",
+      "3": "Other candidate",
+      "4": "Did not vote / not eligible"
+    }
+  },
+  "survey_weight": {
+    "label": "Survey Sampling Weight (post-stratified to CPS benchmarks)"
+  }
+}

@@ -1,0 +1,148 @@
+[
+  {
+    "id": "trigger_recode_basic",
+    "category": "skill_trigger",
+    "prompt": "I have a survey CSV where -99 and 999 mean the respondent refused or didn't know. Can you clean this data for me?",
+    "expected_skill_triggered": true,
+    "expected_script": "recode_missing.py",
+    "notes": "Core trigger: sentinel recode request. Should default to global sentinels."
+  },
+  {
+    "id": "trigger_recode_string_sentinel",
+    "category": "skill_trigger",
+    "prompt": "My dataset has 'Don't know' and 'Refused' in several columns. How do I handle these before running a regression?",
+    "expected_skill_triggered": true,
+    "expected_script": "recode_missing.py",
+    "notes": "String sentinel trigger. Should explain default string sentinel list and run recode_missing.py."
+  },
+  {
+    "id": "trigger_recode_anes",
+    "category": "skill_trigger",
+    "prompt": "I'm working with ANES 2020 data. What are the missing value codes and how do I recode them?",
+    "expected_skill_triggered": true,
+    "expected_script": "recode_missing.py",
+    "notes": "Named survey trigger. Claude should consult references/conventions.md for ANES codes (-9 to -1) and pass them via --sentinels."
+  },
+  {
+    "id": "trigger_codebook",
+    "category": "skill_trigger",
+    "prompt": "Can you generate a codebook for this CSV? I have a JSON file with variable labels.",
+    "expected_skill_triggered": true,
+    "expected_script": "generate_codebook.py",
+    "notes": "Codebook generation trigger. Should use --labels flag."
+  },
+  {
+    "id": "trigger_codebook_no_labels",
+    "category": "skill_trigger",
+    "prompt": "Build me a data dictionary from survey.csv so I can understand what each variable looks like.",
+    "expected_skill_triggered": true,
+    "expected_script": "generate_codebook.py",
+    "notes": "Codebook trigger without label file. Should run without --labels."
+  },
+  {
+    "id": "trigger_panel_attrition",
+    "category": "skill_trigger",
+    "prompt": "I have a three-wave panel. Can you check which households dropped out between waves?",
+    "expected_skill_triggered": true,
+    "expected_script": "panel_checks.py",
+    "notes": "Attrition trigger. Needs --id and --wave flags; Claude should ask for column names if not provided."
+  },
+  {
+    "id": "trigger_panel_duplicate_ids",
+    "category": "skill_trigger",
+    "prompt": "I suspect some respondent IDs appear more than once in the same wave after my merge. How do I find them?",
+    "expected_skill_triggered": true,
+    "expected_script": "panel_checks.py",
+    "notes": "Duplicate ID trigger. panel_checks.py check 1 covers this."
+  },
+  {
+    "id": "trigger_panel_time_invariant",
+    "category": "skill_trigger",
+    "prompt": "Some respondents seem to have different birth years across waves. Can you flag those?",
+    "expected_skill_triggered": true,
+    "expected_script": "panel_checks.py",
+    "notes": "Time-invariant inconsistency trigger. Should use --time-invariant birth_year."
+  },
+  {
+    "id": "trigger_weights_mean",
+    "category": "skill_trigger",
+    "prompt": "I need a weighted mean of household income using the survey weight column.",
+    "expected_skill_triggered": true,
+    "expected_script": "apply_weights.py",
+    "notes": "Weighted mean trigger. Mode: mean."
+  },
+  {
+    "id": "trigger_weights_regression",
+    "category": "skill_trigger",
+    "prompt": "Run a weighted regression of life satisfaction on income and education using the sampling weights.",
+    "expected_skill_triggered": true,
+    "expected_script": "apply_weights.py",
+    "notes": "WLS regression trigger. Mode: regression. --predictors income educ."
+  },
+  {
+    "id": "trigger_weights_proportion",
+    "category": "skill_trigger",
+    "prompt": "What's the weighted proportion of respondents who voted for each candidate?",
+    "expected_skill_triggered": true,
+    "expected_script": "apply_weights.py",
+    "notes": "Weighted proportion trigger. Mode: proportion."
+  },
+  {
+    "id": "trigger_weight_guidance",
+    "category": "skill_trigger",
+    "prompt": "Should I use sampling weights or post-stratification weights for this analysis?",
+    "expected_skill_triggered": true,
+    "expected_script": null,
+    "notes": "Guidance-only trigger. Claude should explain the weight-type guidance table from SKILL.md without necessarily running a script."
+  },
+  {
+    "id": "no_trigger_unrelated",
+    "category": "skill_no_trigger",
+    "prompt": "Can you help me write a SQL query to join two tables?",
+    "expected_skill_triggered": false,
+    "notes": "Unrelated task — skill should not trigger."
+  },
+  {
+    "id": "no_trigger_generic_csv",
+    "category": "skill_no_trigger",
+    "prompt": "Read this CSV and show me the first five rows.",
+    "expected_skill_triggered": false,
+    "notes": "Generic data task with no survey-specific language — skill should not trigger."
+  },
+  {
+    "id": "e2e_recode_example_data",
+    "category": "end_to_end",
+    "prompt": "Recode the missing values in examples/sample_raw_survey.csv using the default sentinel codes and show me the recoding report.",
+    "expected_skill_triggered": true,
+    "expected_command": "python scripts/recode_missing.py examples/sample_raw_survey.csv",
+    "expected_output_contains": ["income_k", "vote_2020", "NaN", "cells recoded"],
+    "notes": "Full end-to-end: should find -99 in vote_2020, 999 in income_k, -98 in life_sat, 'Don't know' in employed."
+  },
+  {
+    "id": "e2e_codebook_example_data",
+    "category": "end_to_end",
+    "prompt": "Generate a Markdown codebook for examples/sample_raw_survey.csv using examples/sample_label_dictionary.json.",
+    "expected_skill_triggered": true,
+    "expected_command": "python scripts/generate_codebook.py examples/sample_raw_survey.csv --labels examples/sample_label_dictionary.json",
+    "expected_output_contains": ["Gender", "Male", "Female", "% missing", "income_k"],
+    "notes": "Should produce labelled codebook with value-frequency tables."
+  },
+  {
+    "id": "e2e_panel_checks_example_data",
+    "category": "end_to_end",
+    "prompt": "Run panel checks on examples/sample_raw_survey.csv. The ID column is resp_id, the wave column is wave, and birth_year and gender should be time-invariant.",
+    "expected_skill_triggered": true,
+    "expected_command": "python scripts/panel_checks.py examples/sample_raw_survey.csv --id resp_id --wave wave --time-invariant birth_year gender",
+    "expected_output_contains": ["duplicate", "resp_002", "unbalanced", "resp_004", "birth_year"],
+    "notes": "Should flag: 1 duplicate (resp_002 wave 2020), 3 unbalanced units (resp_003/006/008), attrition of 3 units, birth_year inconsistency for resp_004."
+  },
+  {
+    "id": "e2e_weighted_mean_example_data",
+    "category": "end_to_end",
+    "prompt": "Compute the weighted mean of income_k using the survey_weight column from examples/sample_raw_survey.csv.",
+    "expected_skill_triggered": true,
+    "expected_command": "python scripts/apply_weights.py examples/sample_raw_survey.csv --weight survey_weight --outcome income_k --mode mean",
+    "expected_output_contains": ["Weighted mean", "income_k"],
+    "notes": "Basic weighted mean. The -99 sentinel in income_k will affect the result unless recode_missing.py was run first."
+  }
+]
